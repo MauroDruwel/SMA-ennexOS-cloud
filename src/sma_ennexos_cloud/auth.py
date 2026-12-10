@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import urllib.parse
+from html import unescape
 from typing import TYPE_CHECKING
 
 from .constants import (
@@ -114,4 +115,4 @@ def _parse_form_action(html: str) -> str | None:
         html,
         re.IGNORECASE,
     )
-    return m.group(1) if m else None
+    return unescape(m.group(1)) if m else None

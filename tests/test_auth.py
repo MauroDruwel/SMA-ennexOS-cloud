@@ -25,6 +25,16 @@ class TestParseFormAction:
         html = "<form action='/login'>"
         assert _parse_form_action(html) == "/login"
 
+    def test_unescapes_html_entities(self):
+        html = (
+            '<form action="https://login.sma.energy/auth/realms/SMA/login-actions/authenticate'
+            '?session_code=abc&amp;execution=def&amp;client_id=SPpbeOS&amp;tab_id=xyz">'
+        )
+        assert _parse_form_action(html) == (
+            "https://login.sma.energy/auth/realms/SMA/login-actions/authenticate"
+            "?session_code=abc&execution=def&client_id=SPpbeOS&tab_id=xyz"
+        )
+
 
 class TestLoginFlow:
     def test_successful_login(self):
